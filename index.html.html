@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบสอบถาม: การตีตราและการเลือกปฏิบัติในการให้บริการผู้ป่วยวัณโรค</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;background:#f4f6f4;color:#1a2e1a;font-size:16px;line-height:1.6}
+.container{max-width:720px;margin:0 auto;padding:2rem 1rem 4rem}
+.header{background:#007A3D;color:white;border-radius:14px;padding:1.5rem 1.75rem;margin-bottom:1.5rem}
+.header h1{font-size:18px;font-weight:600;margin-bottom:4px}
+.header p{font-size:13px;opacity:0.85;line-height:1.6}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-top:14px}
+.progress-bar{flex:1;background:rgba(255,255,255,0.25);border-radius:4px;height:6px}
+.progress-fill{background:#F5A800;border-radius:4px;height:6px;transition:width 0.4s ease}
+.progress-label{font-size:12px;opacity:0.85;white-space:nowrap}
+.card{background:white;border:1px solid #d4e8d4;border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.section-head{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#007A3D;border-bottom:1px solid #e8f0e8;padding-bottom:10px;margin-bottom:1.25rem}
+.section-head svg{width:18px;height:18px;flex-shrink:0}
+.consent-box{background:#f0f8f3;border-left:3px solid #007A3D;border-radius:0 8px 8px 0;padding:12px 14px;font-size:13.5px;color:#2d4a2d;line-height:1.75;margin-bottom:1.25rem}
+.q-block{margin-bottom:1.25rem}
+.q-block:last-child{margin-bottom:0}
+.q-label{font-size:14px;line-height:1.65;margin-bottom:8px;color:#1a2e1a}
+.q-num{font-weight:600;color:#007A3D;margin-right:3px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts.row{flex-direction:row;flex-wrap:wrap;gap:6px}
+.opt{display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #c8dfc8;border-radius:8px;background:#fafcfa;cursor:pointer;font-size:13.5px;color:#1a2e1a;transition:all 0.15s;text-align:left;width:100%}
+.opts.row .opt{width:auto}
+.opt:hover{border-color:#007A3D;background:#f0f8f3}
+.opt.sel{background:#e8f5ec;border-color:#007A3D;color:#0a4a22}
+.opt .circle{width:17px;height:17px;border-radius:50%;border:1.5px solid #a0bfa0;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.opt.sel .circle{background:#007A3D;border-color:#007A3D}
+.opt.sel .circle::after{content:'';width:6px;height:6px;border-radius:50%;background:white}
+.opt.multi .circle{border-radius:4px}
+.opt.sel.multi .circle::after{content:'✓';font-size:10px;font-weight:600;border-radius:0;background:none;color:white;width:auto;height:auto}
+.sub-block{background:#f7faf7;border:1px solid #d4e8d4;border-radius:8px;padding:12px 14px;margin-top:8px}
+.sub-label{font-size:13px;color:#3a5a3a;margin-bottom:8px;line-height:1.6}
+input[type=text],input[type=number],input[type=date]{width:100%;padding:9px 12px;border:1px solid #c8dfc8;border-radius:8px;background:#fafcfa;font-family:'Sarabun',sans-serif;font-size:14px;color:#1a2e1a;transition:border-color 0.15s}
+input[type=text]:focus,input[type=number]:focus,input[type=date]:focus{outline:none;border-color:#007A3D;background:#f0f8f3}
+input[type=number]{max-width:120px}
+input[type=date]{max-width:200px}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem}
+.btn{padding:10px 22px;border-radius:9px;border:1px solid #c8dfc8;background:#fafcfa;color:#1a2e1a;font-family:'Sarabun',sans-serif;font-size:14px;cursor:pointer;transition:all 0.15s}
+.btn:hover{background:#e8f5ec;border-color:#007A3D}
+.btn.primary{background:#007A3D;color:white;border-color:#007A3D}
+.btn.primary:hover{background:#005e2e}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.page-ind{font-size:13px;color:#5a7a5a}
+.done-wrap{text-align:center;padding:2rem 1rem}
+.done-icon{width:68px;height:68px;background:#e8f5ec;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.done-icon svg{width:32px;height:32px;color:#007A3D}
+.done-title{font-size:20px;font-weight:600;color:#007A3D;margin-bottom:10px}
+.done-desc{font-size:14px;color:#5a7a5a;line-height:1.75}
+.tag{display:inline-block;background:#e8f5ec;color:#0a4a22;font-size:11px;padding:2px 8px;border-radius:4px;margin-bottom:10px}
+.submit-status{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
+.submit-status.sending{background:#fff8e1;border:1px solid #F5A800;color:#7a5200;display:block}
+.submit-status.success{background:#e8f5ec;border:1px solid #007A3D;color:#0a4a22;display:block}
+.submit-status.error{background:#fdecea;border:1px solid #c0392b;color:#6b1a14;display:block}
+@media(max-width:480px){.opts.row{flex-direction:column}.opts.row .opt{width:100%}.header h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">กลุ่มงานวัณโรค • สำนักงานโรคติดต่อทางสาธารณสุข • สำนักอนามัย กทม.</div>
+    <h1>แบบสอบถามบุคลากรในศูนย์บริการสาธารณสุข</h1>
+    <p>เรื่องการตีตราและการเลือกปฏิบัติในการให้บริการผู้ป่วยวัณโรค</p>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="pFill" style="width:0%"></div></div>
+      <span class="progress-label" id="pLabel">หน้า 1 / 5</span>
+    </div>
+  </div>
+
+  <div id="content"></div>
+
+  <div class="nav-row">
+    <button class="btn" id="btnBack" onclick="back()" style="visibility:hidden">← ย้อนกลับ</button>
+    <span class="page-ind" id="pInd"></span>
+    <button class="btn primary" id="btnNext" onclick="next()">ถัดไป →</button>
+  </div>
+</div>
+
+<script>
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwOufoS1H33ttWVhHtqdWMOqImx9915P7W9b_tYj5LWd_ujkrgVwmRAfX8zDO2tZbkDRg/exec';
+
+const S = {};
+let pg = 0;
+const PAGES = ['consent','part1','part2','part3','part4','done'];
+
+function r(key,val,lbl){
+  const s=S[key]===val?'sel':'';
+  return `<button class="opt ${s}" onclick="pick('${key}','${val}',this)"><span class="circle"></span>${lbl}</button>`;
+}
+function cb(key,val,lbl){
+  const a=S[key]||[];
+  const s=a.includes(val)?'sel':'';
+  return `<button class="opt multi ${s}" onclick="pickM('${key}','${val}',this)"><span class="circle"></span>${lbl}</button>`;
+}
+function likert(key){
+  return `<div class="opts row">
+    ${r(key,'1','เห็นด้วยอย่างยิ่ง')}
+    ${r(key,'2','เห็นด้วย')}
+    ${r(key,'3','ไม่เห็นด้วย')}
+    ${r(key,'4','ไม่เห็นด้วยอย่างยิ่ง')}
+  </div>`;
+}
+function freq(key){
+  return `<div class="opts row">
+    ${r(key,'0','ไม่เคยเห็น')}
+    ${r(key,'1','เห็นบางครั้ง')}
+    ${r(key,'2','เห็นบ่อยครั้ง')}
+    ${r(key,'3','เห็นเป็นประจำ')}
+  </div>`;
+}
+function pick(key,val,btn){
+  S[key]=val;
+  btn.closest('.opts').querySelectorAll('.opt').forEach(b=>{b.classList.remove('sel');b.querySelector('.circle').innerHTML='';});
+  btn.classList.add('sel');
+  refreshSubs();
+}
+function pickM(key,val,btn){
+  if(!S[key])S[key]=[];
+  const i=S[key].indexOf(val);
+  if(i>=0){S[key].splice(i,1);btn.classList.remove('sel');}
+  else{S[key].push(val);btn.classList.add('sel');}
+}
+function sv(k,v){S[k]=v;}
+
+function refreshSubs(){
+  const show=(id,cond)=>{const el=document.getElementById(id);if(el)el.style.display=cond?'block':'none';};
+  show('s8',S.q8==='1');
+  show('s9',S.q9==='1');
+  show('s10',S.q10==='1');
+  show('s11',S.q11==='1');
+}
+
+function renderConsent(){
+  return `<div class="card">
+    <div class="section-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      คำชี้แจงและการยินยอม
+    </div>
+    <div class="consent-box">
+      กลุ่มงานวัณโรค สำนักงานโรคติดต่อทางสาธารณสุข สำนักอนามัย มีความประสงค์จะรวบรวมข้อมูลเกี่ยวกับความคิดเห็นและประสบการณ์ในการให้บริการผู้ป่วย เพื่อนำไปใช้ในการพัฒนาคุณภาพบริการสุขภาพเพื่อลดการตีตราและเลือกปฏิบัติที่เกี่ยวกับวัณโรค<br><br>
+      การตอบแบบสอบถามนี้จะใช้เวลาประมาณ <strong>15 นาที</strong> คำตอบของท่านจะเป็น<strong>ความลับ</strong> และไม่มีการถามข้อมูลส่วนบุคคลที่จะสามารถระบุตัวตนของผู้ตอบได้
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">•</span> ท่านยินดีตอบแบบสอบถามหรือไม่?</div>
+      <div class="opts row">
+        ${r('consent','1','✓ ยินดี')}
+        ${r('consent','0','✗ ไม่ยินดี')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">•</span> ศูนย์บริการสาธารณสุข</div>
+      <input type="text" placeholder="ระบุชื่อศูนย์บริการสาธารณสุข..." value="${S.hc||''}" oninput="sv('hc',this.value)">
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">•</span> วันที่ตอบแบบสอบถาม</div>
+      <input type="date" value="${S.date||''}" oninput="sv('date',this.value)">
+    </div>
+  </div>`;
+}
+
+function renderPart1(){
+  return `<div class="card">
+    <div class="section-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      ส่วนที่ 1: ข้อมูลพื้นฐานส่วนบุคคล
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">1.</span> อายุ (ปี)</div>
+      <input type="number" min="18" max="80" placeholder="เช่น 35" value="${S.age||''}" oninput="sv('age',this.value)">
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">2.</span> เพศ</div>
+      <div class="opts row">
+        ${r('sex','1','ชาย')}
+        ${r('sex','2','หญิง')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">3.</span> ลักษณะงานหรือการให้บริการของท่านอยู่ในกลุ่มใด? <em style="font-size:12px;color:#5a7a5a">(เลือกตอบได้เพียงกลุ่มเดียว)</em></div>
+      <div class="opts">
+        ${r('jobcat','1','บุคลากรสายวิชาชีพด้านการแพทย์ (แพทย์ ทันตแพทย์ เภสัชกร พยาบาล นักเทคนิคการแพทย์ นักกายภาพบำบัด นักจิตวิทยา นักสังคมสงเคราะห์ นักรังสีการแพทย์ นักวิชาการสาธารณสุข ฯลฯ)')}
+        ${r('jobcat','2','บุคลากรสายสนับสนุนด้านการแพทย์/คลินิก (ผู้ช่วยพยาบาล ผู้ช่วยทันตแพทย์ เจ้าพนักงานเภสัชกรรม พนักงานห้องปฏิบัติการ ฯลฯ)')}
+        ${r('jobcat','3','บุคลากรสายสนับสนุนทั่วไป (พนักงานเก็บเงิน พนักงานทำความสะอาด ธุรการ นักโภชนาการ เจ้าหน้าที่เวชระเบียน ฯลฯ)')}
+      </div>
+      <div style="margin-top:8px">
+        <input type="text" placeholder="โปรดระบุตำแหน่ง/ลักษณะงานของท่าน..." value="${S.jobtitle||''}" oninput="sv('jobtitle',this.value)">
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">4.</span> ปัจจุบัน ท่านทำงานในคลินิกวัณโรคหรือไม่?</div>
+      <div class="opts row">
+        ${r('tb_clinic','1','ทำ')}
+        ${r('tb_clinic','0','ไม่ได้ทำ')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPart2(){
+  return `<div class="card">
+    <div class="section-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      ส่วนที่ 2: ความรู้เกี่ยวกับวัณโรค
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">5.</span> วัณโรคปอดติดต่อได้ทางใดบ้าง? <em style="font-size:12px;color:#5a7a5a">(เลือกได้หลายข้อ)</em></div>
+      <div class="opts">
+        ${cb('q5','1','หายใจเอาอากาศที่มีละอองเสมหะซึ่งปนเปื้อนเชื้อ')}
+        ${cb('q5','2','ดื่มหรือรับประทานอาหารร่วมกับผู้ป่วย')}
+        ${cb('q5','3','ใช้ของใช้ร่วมกัน')}
+        ${cb('q5','4','ใช้ห้องน้ำร่วมกัน')}
+        ${cb('q5','5','สัมผัสใกล้ชิดโดยการแตะเนื้อต้องตัว')}
+        ${cb('q5','99','ไม่ทราบ/ไม่แน่ใจ')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">6.</span> โดยทั่วไป ผู้ป่วยวัณโรคปอดจะไม่สามารถแพร่เชื้อให้ผู้อื่น หลังจากได้รับการรักษาอย่างถูกต้องมาแล้วนานเท่าใด?</div>
+      <div class="opts">
+        ${r('q6','1','1 สัปดาห์')}
+        ${r('q6','2','2 สัปดาห์')}
+        ${r('q6','3','1 เดือน')}
+        ${r('q6','4','2 เดือน')}
+        ${r('q6','5','6 เดือน หรือเมื่อกินยาครบ')}
+        ${r('q6','99','ไม่ทราบ/ไม่แน่ใจ')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">7.</span> การสวมหน้ากากอนามัยแบบธรรมดา (surgical mask) หรือหน้ากากผ้า ช่วยป้องกันการติดเชื้อวัณโรคหรือไม่?</div>
+      <div class="opts row">
+        ${r('q7','1','ช่วยป้องกัน')}
+        ${r('q7','0','ไม่ช่วยป้องกัน')}
+        ${r('q7','99','ไม่ทราบ/ไม่แน่ใจ')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">8.</span> ท่านเคยหยิบจับเสื้อผ้าหรือข้าวของเครื่องใช้ของผู้ป่วยวัณโรคหรือไม่?</div>
+      <div class="opts row">
+        ${r('q8','1','เคย')}
+        ${r('q8','0','ไม่เคย')}
+      </div>
+      <div id="s8" class="sub-block" style="display:${S.q8==='1'?'block':'none'}">
+        <div class="sub-label">8.1 ท่านรู้สึกกังวลว่าจะติดเชื้อวัณโรคมากน้อยเพียงใดเมื่อต้องหยิบจับเสื้อผ้าหรือข้าวของเครื่องใช้ของผู้ป่วยวัณโรค?</div>
+        <div class="opts row">
+          ${r('q8_1','0','ไม่กังวลเลย')}
+          ${r('q8_1','1','กังวลเล็กน้อย')}
+          ${r('q8_1','2','กังวลพอสมควร')}
+          ${r('q8_1','3','กังวลมาก')}
+        </div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">9.</span> ท่านเคยทำแผลให้กับผู้ป่วยวัณโรคหรือไม่?</div>
+      <div class="opts row">
+        ${r('q9','1','เคย')}
+        ${r('q9','0','ไม่เคย')}
+      </div>
+      <div id="s9" class="sub-block" style="display:${S.q9==='1'?'block':'none'}">
+        <div class="sub-label">9.1 ท่านรู้สึกกังวลว่าจะติดเชื้อวัณโรคมากน้อยเพียงใดเมื่อต้องทำแผลให้กับผู้ป่วยวัณโรค?</div>
+        <div class="opts row">
+          ${r('q9_1','0','ไม่กังวลเลย')}
+          ${r('q9_1','1','กังวลเล็กน้อย')}
+          ${r('q9_1','2','กังวลพอสมควร')}
+          ${r('q9_1','3','กังวลมาก')}
+        </div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">10.</span> ท่านเคยเจาะเลือดผู้ป่วยวัณโรคหรือไม่?</div>
+      <div class="opts row">
+        ${r('q10','1','เคย')}
+        ${r('q10','0','ไม่เคย')}
+      </div>
+      <div id="s10" class="sub-block" style="display:${S.q10==='1'?'block':'none'}">
+        <div class="sub-label">10.1 ท่านรู้สึกกังวลว่าจะติดเชื้อวัณโรคมากน้อยเพียงใดเมื่อต้องเจาะเลือดผู้ป่วยวัณโรค?</div>
+        <div class="opts row">
+          ${r('q10_1','0','ไม่กังวลเลย')}
+          ${r('q10_1','1','กังวลเล็กน้อย')}
+          ${r('q10_1','2','กังวลพอสมควร')}
+          ${r('q10_1','3','กังวลมาก')}
+        </div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">11.</span> ท่านต้องให้การดูแลผู้ป่วยวัณโรคใช่หรือไม่?</div>
+      <div class="opts row">
+        ${r('q11','1','ใช่')}
+        ${r('q11','0','ไม่ใช่')}
+      </div>
+      <div id="s11" class="sub-block" style="display:${S.q11==='1'?'block':'none'}">
+        <div class="sub-label">11.1 ท่านมักจะสวมถุงมือสองชั้นเมื่อต้องให้การดูแลผู้ป่วยวัณโรค ซึ่งจะไม่ทำเช่นนี้กับผู้ป่วยรายอื่น ใช่หรือไม่?</div>
+        <div class="opts row">
+          ${r('q11_1','1','ใช่')}
+          ${r('q11_1','0','ไม่ใช่')}
+        </div>
+        <div class="sub-label" style="margin-top:10px">11.2 ท่านมักจะใช้วิธีการป้องกันและควบคุมการติดเชื้อเพิ่มมากขึ้นพิเศษเมื่อต้องให้การดูแลผู้ป่วยวัณโรค ซึ่งจะไม่ทำเช่นนี้กับผู้ป่วยรายอื่น ใช่หรือไม่?</div>
+        <div class="opts row">
+          ${r('q11_2','1','ใช่')}
+          ${r('q11_2','0','ไม่ใช่')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPart3(){
+  return `<div class="card">
+    <div class="section-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      ส่วนที่ 3: การสังเกตและสภาพแวดล้อมในสถานพยาบาล
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">12.</span> ในช่วง 12 เดือนที่ผ่านมา มีผู้ป่วยวัณโรคหรือผู้ที่ท่านสงสัยว่าอาจจะติดเชื้อวัณโรคมารับบริการในสถานพยาบาลแห่งนี้หรือไม่?</div>
+      <div class="opts row">
+        ${r('q12','1','มี')}
+        ${r('q12','0','ไม่มี')}
+        ${r('q12','99','ไม่ทราบหรือไม่แน่ใจ')}
+      </div>
+      ${S.q12==='1'?`<div class="sub-block" style="margin-top:8px">
+        <div class="sub-label">12.1 ท่านสังเกตเห็นเจ้าหน้าที่ไม่เต็มใจให้บริการแก่ผู้ป่วยวัณโรคหรือผู้ที่สงสัยว่าติดเชื้อวัณโรค บ่อยครั้งเพียงใด?</div>
+        ${freq('q12_1')}
+        <div class="sub-label" style="margin-top:12px">12.2 ท่านสังเกตเห็นเจ้าหน้าที่ให้บริการผู้ป่วยวัณโรคด้วยคุณภาพด้อยกว่าผู้ป่วยทั่วไป บ่อยครั้งเพียงใด?</div>
+        ${freq('q12_2')}
+      </div>`:''}
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">13.</span> ในความคิดเห็นของท่าน บุคลากรในสถานพยาบาลแห่งนี้มีความรู้สึกอึดอัด/ลำบากใจที่จะทำงานร่วมกับบุคลากรที่ป่วยวัณโรค มากน้อยเพียงใด?</div>
+      <div class="opts row">
+        ${r('q13','1','ไม่อึดอัดเลย')}
+        ${r('q13','2','อึดอัดเล็กน้อย')}
+        ${r('q13','3','อึดอัดพอสมควร')}
+        ${r('q13','4','อึดอัดมาก')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">14.</span> ท่านเห็นด้วยหรือไม่กับข้อความต่อไปนี้?<br><em>"สถานพยาบาลแห่งนี้ไม่มีเอกซเรย์ปอดเพื่อค้นหาการติดเชื้อวัณโรคโดยที่ผู้รับบริการไม่รู้หรือไม่ยินยอม"</em></div>
+      ${likert('q14')}
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">15.</span> ท่านเห็นด้วยหรือไม่กับข้อความต่อไปนี้?<br><em>"ในสถานพยาบาลแห่งนี้ ท่านอาจจะมีปัญหาหากท่านเลือกปฏิบัติต่อผู้ป่วยวัณโรค"</em></div>
+      ${likert('q15')}
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">16.</span> ท่านเห็นด้วยหรือไม่กับข้อความต่อไปนี้?<br><em>"สถานพยาบาลแห่งนี้มีอุปกรณ์หรือเครื่องใช้เพียงพอที่จะลดความเสี่ยงของท่านต่อการติดเชื้อวัณโรค"</em></div>
+      ${likert('q16')}
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">17.</span> สถานพยาบาลแห่งนี้มีระเบียบวิธีปฏิบัติในการป้องกันการเลือกปฏิบัติต่อผู้ป่วยวัณโรคที่เป็นลายลักษณ์อักษรหรือไม่?</div>
+      <div class="opts row">
+        ${r('q17','1','มี')}
+        ${r('q17','0','ไม่มี')}
+        ${r('q17','99','ไม่ทราบหรือไม่แน่ใจ')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">18.</span> ในช่วง 12 เดือนที่ผ่านมา ท่านได้ให้บริการหรือให้การดูแลรักษาผู้ป่วยวัณโรคปอดหรือสงสัยว่าป่วยเป็นวัณโรคปอดจำนวนกี่ราย?</div>
+      <div class="opts">
+        ${r('q18','0','ไม่ได้ให้บริการหรือให้การดูแลรักษาผู้ป่วยวัณโรคปอดหรือผู้ป่วยสงสัยเป็นวัณโรคปอด')}
+        ${r('q18','1','1–4 ราย')}
+        ${r('q18','2','5–10 ราย')}
+        ${r('q18','3','11–20 ราย')}
+        ${r('q18','4','มากกว่า 20 ราย')}
+        ${r('q18','99','ไม่ทราบ/ไม่แน่ใจ')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">19.</span> วัณโรคปอดติดต่อผ่านช่องทางต่อไปนี้ได้ ใช่หรือไม่?</div>
+      <div class="sub-block">
+        <div class="sub-label">19.1 หายใจเอาอากาศที่มีละอองเสมหะซึ่งปนเปื้อนเชื้อ</div>
+        <div class="opts row">${r('q19_1','1','ใช่')}${r('q19_1','0','ไม่ใช่')}${r('q19_1','99','ไม่ทราบ/ไม่แน่ใจ')}</div>
+        <div class="sub-label" style="margin-top:10px">19.2 ดื่มหรือรับประทานอาหารร่วมกับผู้ป่วย</div>
+        <div class="opts row">${r('q19_2','1','ใช่')}${r('q19_2','0','ไม่ใช่')}${r('q19_2','99','ไม่ทราบ/ไม่แน่ใจ')}</div>
+        <div class="sub-label" style="margin-top:10px">19.3 ใช้ของใช้ร่วมกัน</div>
+        <div class="opts row">${r('q19_3','1','ใช่')}${r('q19_3','0','ไม่ใช่')}${r('q19_3','99','ไม่ทราบ/ไม่แน่ใจ')}</div>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">20.</span> โดยทั่วไป ผู้ป่วยวัณโรคปอดจะไม่สามารถแพร่เชื้อให้ผู้อื่น หลังจากได้รับการรักษาอย่างถูกต้องมาแล้วนานเท่าใด?</div>
+      <div class="opts">
+        ${r('q20','1','1 สัปดาห์')}
+        ${r('q20','2','2 สัปดาห์')}
+        ${r('q20','3','1 เดือน')}
+        ${r('q20','4','2 เดือน')}
+        ${r('q20','5','6 เดือน หรือเมื่อกินยาครบ')}
+        ${r('q20','99','ไม่ทราบ/ไม่แน่ใจ')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">21.</span> การสวมหน้ากากอนามัยแบบธรรมดา (surgical mask) หรือหน้ากากผ้า ช่วยป้องกันตัวผู้สวมใส่จากการติดเชื้อวัณโรคหรือไม่?</div>
+      <div class="opts row">
+        ${r('q21','1','ช่วยป้องกัน')}
+        ${r('q21','0','ไม่ช่วยป้องกัน')}
+        ${r('q21','99','ไม่ทราบ/ไม่แน่ใจ')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPart4(){
+  const att = [
+    [26,'ผู้ป่วยวัณโรค ไม่สนใจว่าเขาอาจจะแพร่กระจายเชื้อวัณโรคให้คนอื่นได้'],
+    [27,'ผู้ป่วยวัณโรคควรมีความรู้สึกละอายต่อสถานะการติดเชื้อของตัวเอง'],
+    [28,'คนเราติดเชื้อวัณโรคเพราะขาดความรับผิดชอบและมีพฤติกรรมที่ไม่เหมาะสม'],
+    [29,'วัณโรคปอดเป็นโรคติดต่อที่น่ากลัว'],
+    [30,'วัณโรคปอดเป็นโรคที่สังคมรังเกียจ'],
+    [31,'วัณโรคปอดเป็นโรคของแรงงานข้ามชาติ'],
+    [32,'วัณโรคปอดเป็นโรคของคนยากจน'],
+    [33,'ผู้ป่วยวัณโรคปอดจะติดเชื้อเอชไอวีร่วมด้วย'],
+    [34,'ผู้ป่วยวัณโรคปอดควรแสดงความรับผิดชอบต่อสังคม ด้วยการไม่แพร่เชื้อให้ผู้อื่น']
+  ];
+  return `<div class="card">
+    <div class="section-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      ส่วนที่ 4: ทัศนคติและพฤติกรรมการให้บริการ
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">22.</span> ท่านรู้สึกกังวลว่าจะติดเชื้อวัณโรคมากน้อยเพียงใด หากต้องให้บริการแก่ผู้ป่วยวัณโรคปอดหรือผู้ป่วยที่ถูกสงสัยว่าป่วยเป็นวัณโรคปอด?</div>
+      <div class="opts row">
+        ${r('q22','0','ไม่กังวลเลย')}
+        ${r('q22','1','กังวลเล็กน้อย')}
+        ${r('q22','2','กังวลพอสมควร')}
+        ${r('q22','3','กังวลมาก')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">23.</span> ก่อนที่จะมีสถานการณ์การระบาดของโควิด-19 ท่านสวมหน้ากากป้องกันหากต้องให้การดูแลผู้ป่วยวัณโรคปอด โดยจะไม่สวมหากดูแลผู้ป่วยอื่น ใช่หรือไม่?</div>
+      <div class="opts row">
+        ${r('q23','1','ใช่')}
+        ${r('q23','0','ไม่ใช่')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">24.</span> ก่อนที่จะมีสถานการณ์การระบาดของโควิด-19 ท่านสวมหน้ากากป้องกันหากต้องให้การดูแลผู้ที่เคยมีประวัติป่วยวัณโรคปอดและรักษาหายแล้ว ใช่หรือไม่?</div>
+      <div class="opts row">
+        ${r('q24','1','ใช่')}
+        ${r('q24','0','ไม่ใช่')}
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">25.</span> ท่านจะพยายามลดขั้นตอนหรือรายละเอียดของการปฏิบัติ เพื่อจำกัดระยะเวลาการให้บริการให้สั้นลง หากต้องให้การดูแลผู้ป่วยวัณโรคปอด ใช่หรือไม่?</div>
+      <div class="opts row">
+        ${r('q25','1','ใช่')}
+        ${r('q25','0','ไม่ใช่')}
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:#3a5a3a;font-weight:500;margin:1.25rem 0 0.75rem;border-top:1px solid #e8f0e8;padding-top:1rem">ท่านเห็นด้วยหรือไม่กับข้อความต่อไปนี้?</p>
+    ${att.map(([n,lbl])=>`<div class="q-block">
+      <div class="q-label"><span class="q-num">${n}.</span> <em>"${lbl}"</em></div>
+      ${likert('q'+n)}
+    </div>`).join('')}
+    <div class="q-block" style="border-top:1px solid #e8f0e8;padding-top:1rem;margin-top:1rem">
+      <div class="q-label"><span class="q-num">35.</span> ในช่วง 12 เดือนที่ผ่านมา ท่านสังเกตเห็นเจ้าหน้าที่ของสถานบริการสุขภาพแห่งนี้หลีกเลี่ยงที่จะให้บริการผู้ป่วยวัณโรคปอดหรือผู้ที่ถูกสงสัยว่าป่วยเป็นวัณโรคปอด บ่อยครั้งเพียงใด?</div>
+      ${freq('q35')}
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">36.</span> ในช่วง 12 เดือนที่ผ่านมา ท่านสังเกตเห็นเจ้าหน้าที่ของสถานบริการสุขภาพแห่งนี้แสดงท่าทางกลัวหรือรังเกียจผู้ป่วยวัณโรคปอดอย่างเห็นได้ชัดเจน บ่อยครั้งเพียงใด?</div>
+      ${freq('q36')}
+    </div>
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">37.</span> ท่านเคยได้รับการอบรมเรื่องการลดการตีตราและการเลือกปฏิบัติหรือไม่?</div>
+      <div class="opts row">
+        ${r('q37','1','เคย')}
+        ${r('q37','0','ไม่เคย')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderDone(submitOk){
+  if(submitOk){
+    return `<div class="card done-wrap">
+      <div class="done-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#007A3D" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="done-title">ขอบคุณสำหรับการตอบแบบสอบถาม</div>
+      <div class="done-desc">
+        ข้อมูลของท่านถูกบันทึกลงใน Google Sheets เรียบร้อยแล้ว<br>
+        ข้อมูลจะถูกเก็บรักษาเป็นความลับอย่างเคร่งครัด และจะนำไปใช้ในการพัฒนาคุณภาพบริการสุขภาพเพื่อลดการตีตราและการเลือกปฏิบัติที่เกี่ยวกับวัณโรค<br><br>
+        <strong style="color:#007A3D">กลุ่มงานวัณโรค</strong><br>
+        สำนักงานโรคติดต่อทางสาธารณสุข สำนักอนามัย<br>กรุงเทพมหานคร
+      </div>
+    </div>`;
+  }
+  return `<div class="card done-wrap">
+    <div class="done-icon" style="background:#fdecea">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <div class="done-title" style="color:#c0392b">เกิดข้อผิดพลาดในการส่งข้อมูล</div>
+    <div class="done-desc">ไม่สามารถบันทึกข้อมูลลง Google Sheets ได้<br>กรุณาติดต่อผู้ดูแลระบบ หรือลองอีกครั้งในภายหลัง</div>
+  </div>`;
+}
+
+async function submitToSheets(){
+  const statusEl = document.getElementById('submitStatus');
+  const btn = document.getElementById('btnNext');
+  statusEl.className = 'submit-status sending';
+  statusEl.textContent = '⏳ กำลังส่งข้อมูลไปยัง Google Sheets...';
+  btn.disabled = true;
+
+  try {
+    await fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(S)
+    });
+    pg++;
+    document.getElementById('content').innerHTML = renderDone(true);
+    document.getElementById('btnNext').style.display = 'none';
+    document.getElementById('btnBack').style.visibility = 'hidden';
+    document.getElementById('pFill').style.width = '100%';
+    document.getElementById('pLabel').textContent = '';
+    document.getElementById('pInd').textContent = '';
+    window.scrollTo(0,0);
+  } catch(err) {
+    statusEl.className = 'submit-status error';
+    statusEl.textContent = '❌ ส่งข้อมูลไม่สำเร็จ: ' + err.message;
+    btn.disabled = false;
+  }
+}
+
+function render(){
+  const id = PAGES[pg];
+  const total = PAGES.length - 1;
+  const pct = Math.round(pg/total*100);
+  document.getElementById('pFill').style.width = pct+'%';
+  document.getElementById('pLabel').textContent = pg < total ? `หน้า ${pg+1} / ${total}` : '';
+  document.getElementById('pInd').textContent = pg < total ? `${pg+1} / ${total}` : '';
+
+  const back = document.getElementById('btnBack');
+  back.style.visibility = (pg>0 && pg<total) ? 'visible' : 'hidden';
+  const nxt = document.getElementById('btnNext');
+  nxt.style.display = pg < total ? 'inline-block' : 'none';
+  nxt.disabled = false;
+  nxt.textContent = pg === total-1 ? 'ส่งแบบสอบถาม ✓' : 'ถัดไป →';
+
+  let html = '';
+  if(id==='consent') html=renderConsent();
+  else if(id==='part1') html=renderPart1();
+  else if(id==='part2') html=renderPart2();
+  else if(id==='part3') html=renderPart3();
+  else if(id==='part4') html=`${renderPart4()}<div id="submitStatus" class="submit-status"></div>`;
+  document.getElementById('content').innerHTML = html;
+  if(id==='part2') refreshSubs();
+}
+
+function next(){
+  if(pg===0 && S.consent==='0'){ pg=PAGES.length-1; render(); return; }
+  if(pg === PAGES.length-2){
+    submitToSheets();
+    return;
+  }
+  if(pg < PAGES.length-1){ pg++; render(); window.scrollTo(0,0); }
+}
+function back(){
+  if(pg>0){ pg--; render(); window.scrollTo(0,0); }
+}
+
+render();
+</script>
+</body>
+</html>
